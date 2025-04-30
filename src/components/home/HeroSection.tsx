@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 
@@ -81,9 +81,27 @@ const HeroSection = () => {
                   </CarouselItem>
                 ))}
               </CarouselContent>
-              <div className="absolute bottom-4 right-4 flex space-x-2">
-                <CarouselPrevious className="bg-white/80 hover:bg-white" />
-                <CarouselNext className="bg-white/80 hover:bg-white" />
+              <div className="absolute z-10 flex justify-between w-full top-1/2 transform -translate-y-1/2 px-4">
+                <Button 
+                  variant="secondary" 
+                  size="icon" 
+                  className="rounded-full bg-white/80 hover:bg-white shadow-md border border-gray-200"
+                  onClick={() => document.querySelector('.carousel-prev')?.click()}
+                >
+                  <ChevronLeft className="h-5 w-5 text-alumni-navy" />
+                </Button>
+                <Button 
+                  variant="secondary" 
+                  size="icon" 
+                  className="rounded-full bg-white/80 hover:bg-white shadow-md border border-gray-200"
+                  onClick={() => document.querySelector('.carousel-next')?.click()}
+                >
+                  <ChevronRight className="h-5 w-5 text-alumni-navy" />
+                </Button>
+              </div>
+              <div className="hidden">
+                <CarouselPrevious className="carousel-prev" />
+                <CarouselNext className="carousel-next" />
               </div>
             </Carousel>
           </div>
@@ -93,7 +111,7 @@ const HeroSection = () => {
             <div className="bg-white rounded-lg shadow-md p-6 h-full">
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-2xl font-bold text-alumni-navy">Announcements</h2>
-                <Button variant="outline" size="sm" className="rounded-full flex items-center justify-center">
+                <Button variant="outline" size="sm" className="rounded-full h-8 px-3 text-xs bg-alumni-gold/10 border-alumni-gold/30 text-alumni-navy hover:bg-alumni-gold/20">
                   <Link to="/announcements" className="w-full flex items-center">
                     View all <ArrowRight size={14} className="ml-1" />
                   </Link>
@@ -107,7 +125,7 @@ const HeroSection = () => {
                         <h3 className="font-medium text-alumni-navy group-hover:text-alumni-blue transition-colors">
                           {announcement.title}
                         </h3>
-                        <p className="text-xs text-gray-500 mb-1">{announcement.date}</p>
+                        <p className="text-xs text-gray-500 mb-1 text-[10px]">{announcement.date}</p>
                         <p className="text-sm text-gray-600">{announcement.excerpt}</p>
                       </Link>
                     </div>

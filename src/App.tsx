@@ -12,6 +12,7 @@ import WellKnownAlumni from "./pages/WellKnownAlumni";
 import Gallery from "./pages/Gallery";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
+import RDLab from "./pages/initiatives/RDLab";
 
 const queryClient = new QueryClient();
 
@@ -25,6 +26,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/about" element={<About />} />
           <Route path="/initiatives" element={<Initiatives />} />
+          <Route path="/initiatives/rd-lab" element={<RDLab />} />
           <Route path="/entrepreneurs" element={<Entrepreneurs />} />
           <Route path="/well-known-alumni" element={<WellKnownAlumni />} />
           <Route path="/gallery" element={<Gallery />} />
