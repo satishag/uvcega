@@ -4,14 +4,14 @@ import { Button } from '@/components/ui/button';
 import { Carousel, CarouselContent, CarouselItem } from '@/components/ui/carousel';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { PastEventImage } from './types';
-import { useCarousel } from '@/components/ui/carousel';
+import { type CarouselApi } from '@/components/ui/carousel';
 
 interface PastEventsCarouselProps {
   events: PastEventImage[];
 }
 
 const PastEventsCarousel: React.FC<PastEventsCarouselProps> = ({ events }) => {
-  const [api, setApi] = React.useState<ReturnType<typeof useCarousel>['api'] | null>(null);
+  const [api, setApi] = React.useState<CarouselApi | null>(null);
   
   // Navigation handlers
   const scrollPrev = React.useCallback(() => {

@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from "react";
+
+import React from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel";
 import CarouselNavButtons from './hero/CarouselNavButtons';
 
 type Announcement = {
@@ -53,7 +54,7 @@ const sliderImages = [
 ];
 
 const HeroSection = () => {
-  const [api, setApi] = React.useState<ReturnType<typeof useCarousel>['api'] | null>(null);
+  const [api, setApi] = React.useState<CarouselApi | null>(null);
   
   // Navigation handlers
   const scrollPrev = React.useCallback(() => {
@@ -67,6 +68,10 @@ const HeroSection = () => {
       api.scrollNext();
     }
   }, [api]);
+
+  // Reference to the carousel navigation buttons
+  const prevButtonRef = React.useRef<HTMLButtonElement>(null);
+  const nextButtonRef = React.useRef<HTMLButtonElement>(null);
 
   return (
     <section className="relative bg-gradient-to-r from-alumni-navy to-alumni-blue">
@@ -102,7 +107,8 @@ const HeroSection = () => {
                   variant="secondary" 
                   size="icon" 
                   className="rounded-full bg-white/80 hover:bg-white shadow-md border border-gray-200"
-                  onClick={() => document.querySelector('.carousel-prev')?.click()}
+                  onClick={scrollPrev}
+                  ref={prevButtonRef}
                 >
                   <ChevronLeft className="h-5 w-5 text-alumni-navy" />
                 </Button>
@@ -110,7 +116,8 @@ const HeroSection = () => {
                   variant="secondary" 
                   size="icon" 
                   className="rounded-full bg-white/80 hover:bg-white shadow-md border border-gray-200"
-                  onClick={() => document.querySelector('.carousel-next')?.click()}
+                  onClick={scrollNext}
+                  ref={nextButtonRef}
                 >
                   <ChevronRight className="h-5 w-5 text-alumni-navy" />
                 </Button>
