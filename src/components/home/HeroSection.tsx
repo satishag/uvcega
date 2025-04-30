@@ -1,0 +1,131 @@
+
+import React, { useEffect, useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
+import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+
+type Announcement = {
+  id: number;
+  title: string;
+  date: string;
+  excerpt: string;
+  link: string;
+};
+
+const announcements: Announcement[] = [
+  {
+    id: 1,
+    title: "Annual Alumni Meet 2025",
+    date: "June 15, 2025",
+    excerpt: "Join us for our annual reunion and reconnect with your classmates and professors.",
+    link: "/events/annual-meet-2025",
+  },
+  {
+    id: 2,
+    title: "New Scholarship Program",
+    date: "May 8, 2025",
+    excerpt: "Alumni Association announces new merit scholarships for underprivileged students.",
+    link: "/initiatives/scholarships",
+  },
+  {
+    id: 3,
+    title: "Industry Connect Workshop",
+    date: "April 30, 2025",
+    excerpt: "Register for the exclusive workshop on industry trends led by our distinguished alumni.",
+    link: "/events/industry-workshop",
+  },
+  {
+    id: 4,
+    title: "Building Inauguration",
+    date: "April 15, 2025",
+    excerpt: "Alumni-funded new research block to be inaugurated by the Education Minister.",
+    link: "/news/building-inauguration",
+  },
+];
+
+const sliderImages = [
+  { id: 1, url: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&h=600&q=80", title: "Alumni Reunion 2024" },
+  { id: 2, url: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&h=600&q=80", title: "Campus Memories" },
+  { id: 3, url: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&h=600&q=80", title: "Award Ceremony 2024" },
+];
+
+const HeroSection = () => {
+  return (
+    <section className="bg-gray-50 pt-24 pb-16">
+      <div className="container mx-auto px-4">
+        <div className="flex flex-col lg:flex-row gap-8">
+          {/* Announcements - 1/4th width */}
+          <div className="w-full lg:w-1/4">
+            <div className="bg-white rounded-lg shadow-md p-6 h-full">
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-2xl font-bold text-alumni-navy">Announcements</h2>
+                <Link to="/announcements" className="text-sm text-alumni-blue hover:text-alumni-navy flex items-center">
+                  View all <ArrowRight size={16} className="ml-1" />
+                </Link>
+              </div>
+              <div className="space-y-4">
+                {announcements.map((announcement, index) => (
+                  <React.Fragment key={announcement.id}>
+                    <div className="group">
+                      <Link to={announcement.link} className="block">
+                        <h3 className="font-medium text-alumni-navy group-hover:text-alumni-blue transition-colors">
+                          {announcement.title}
+                        </h3>
+                        <p className="text-sm text-gray-500 mb-1">{announcement.date}</p>
+                        <p className="text-sm text-gray-600">{announcement.excerpt}</p>
+                      </Link>
+                    </div>
+                    {index < announcements.length - 1 && (
+                      <Separator className="my-3" />
+                    )}
+                  </React.Fragment>
+                ))}
+              </div>
+              <Button variant="outline" className="mt-6 w-full">
+                <Link to="/announcements" className="w-full flex items-center justify-center">
+                  All Announcements <ArrowRight size={16} className="ml-2" />
+                </Link>
+              </Button>
+            </div>
+          </div>
+
+          {/* Slider - 3/4th width */}
+          <div className="w-full lg:w-3/4">
+            <Carousel className="w-full hero-slider">
+              <CarouselContent>
+                {sliderImages.map((image) => (
+                  <CarouselItem key={image.id}>
+                    <div className="relative h-[400px] md:h-[500px] w-full overflow-hidden rounded-lg">
+                      <img 
+                        src={image.url} 
+                        alt={image.title}
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/70 flex flex-col justify-end p-6">
+                        <h2 className="text-white text-3xl md:text-4xl font-bold mb-4">
+                          {image.title}
+                        </h2>
+                        <Button className="w-fit bg-alumni-gold text-black hover:bg-alumni-gold/90">
+                          Learn More
+                        </Button>
+                      </div>
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <div className="absolute bottom-4 right-4 flex space-x-2">
+                <CarouselPrevious className="bg-white/80 hover:bg-white" />
+                <CarouselNext className="bg-white/80 hover:bg-white" />
+              </div>
+            </Carousel>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default HeroSection;
