@@ -57,42 +57,7 @@ const HeroSection = () => {
     <section className="bg-gray-50 pt-24 pb-16">
       <div className="container mx-auto px-4">
         <div className="flex flex-col lg:flex-row gap-8">
-          {/* Announcements - 1/4th width */}
-          <div className="w-full lg:w-1/4">
-            <div className="bg-white rounded-lg shadow-md p-6 h-full">
-              <div className="flex items-center justify-between mb-6">
-                <h2 className="text-2xl font-bold text-alumni-navy">Announcements</h2>
-                <Link to="/announcements" className="text-sm text-alumni-blue hover:text-alumni-navy flex items-center">
-                  View all <ArrowRight size={16} className="ml-1" />
-                </Link>
-              </div>
-              <div className="space-y-4">
-                {announcements.map((announcement, index) => (
-                  <React.Fragment key={announcement.id}>
-                    <div className="group">
-                      <Link to={announcement.link} className="block">
-                        <h3 className="font-medium text-alumni-navy group-hover:text-alumni-blue transition-colors">
-                          {announcement.title}
-                        </h3>
-                        <p className="text-sm text-gray-500 mb-1">{announcement.date}</p>
-                        <p className="text-sm text-gray-600">{announcement.excerpt}</p>
-                      </Link>
-                    </div>
-                    {index < announcements.length - 1 && (
-                      <Separator className="my-3" />
-                    )}
-                  </React.Fragment>
-                ))}
-              </div>
-              <Button variant="outline" className="mt-6 w-full">
-                <Link to="/announcements" className="w-full flex items-center justify-center">
-                  All Announcements <ArrowRight size={16} className="ml-2" />
-                </Link>
-              </Button>
-            </div>
-          </div>
-
-          {/* Slider - 3/4th width */}
+          {/* Slider - 3/4th width (moved to left) */}
           <div className="w-full lg:w-3/4">
             <Carousel className="w-full hero-slider">
               <CarouselContent>
@@ -121,6 +86,43 @@ const HeroSection = () => {
                 <CarouselNext className="bg-white/80 hover:bg-white" />
               </div>
             </Carousel>
+          </div>
+
+          {/* Announcements - 1/4th width (moved to right) */}
+          <div className="w-full lg:w-1/4">
+            <div className="bg-white rounded-lg shadow-md p-6 h-full">
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-2xl font-bold text-alumni-navy">Announcements</h2>
+                <Button variant="outline" size="sm" className="rounded-full flex items-center justify-center">
+                  <Link to="/announcements" className="w-full flex items-center">
+                    View all <ArrowRight size={14} className="ml-1" />
+                  </Link>
+                </Button>
+              </div>
+              <div className="space-y-4">
+                {announcements.map((announcement, index) => (
+                  <React.Fragment key={announcement.id}>
+                    <div className="group">
+                      <Link to={announcement.link} className="block">
+                        <h3 className="font-medium text-alumni-navy group-hover:text-alumni-blue transition-colors">
+                          {announcement.title}
+                        </h3>
+                        <p className="text-xs text-gray-500 mb-1">{announcement.date}</p>
+                        <p className="text-sm text-gray-600">{announcement.excerpt}</p>
+                      </Link>
+                    </div>
+                    {index < announcements.length - 1 && (
+                      <Separator className="my-3" />
+                    )}
+                  </React.Fragment>
+                ))}
+              </div>
+              <Button variant="outline" className="mt-6 w-full">
+                <Link to="/announcements" className="w-full flex items-center justify-center">
+                  All Announcements <ArrowRight size={16} className="ml-2" />
+                </Link>
+              </Button>
+            </div>
           </div>
         </div>
       </div>

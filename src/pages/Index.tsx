@@ -7,6 +7,7 @@ import FeaturedAlumni from '@/components/home/FeaturedAlumni';
 import SpotifyPlaylist from '@/components/home/SpotifyPlaylist';
 import MembershipCTA from '@/components/home/MembershipCTA';
 import InitiativesHighlights from '@/components/home/InitiativesHighlights';
+import AlumniCommunityImportance from '@/components/home/AlumniCommunityImportance';
 import Footer from '@/components/Footer';
 
 const Index = () => {
@@ -15,6 +16,7 @@ const Index = () => {
       <Navbar />
       <main>
         <HeroSection />
+        <AlumniCommunityImportance />
         <EventsCalendar />
         <FeaturedAlumni />
         <SpotifyPlaylist />
