@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -6,6 +5,7 @@ import { Separator } from "@/components/ui/separator";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import CarouselNavButtons from './hero/CarouselNavButtons';
 
 type Announcement = {
   id: number;
@@ -53,13 +53,29 @@ const sliderImages = [
 ];
 
 const HeroSection = () => {
+  const [api, setApi] = React.useState<ReturnType<typeof useCarousel>['api'] | null>(null);
+  
+  // Navigation handlers
+  const scrollPrev = React.useCallback(() => {
+    if (api) {
+      api.scrollPrev();
+    }
+  }, [api]);
+
+  const scrollNext = React.useCallback(() => {
+    if (api) {
+      api.scrollNext();
+    }
+  }, [api]);
+
   return (
-    <section className="bg-gray-50 pt-24 pb-16">
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col lg:flex-row gap-8">
-          {/* Slider - 3/4th width (moved to left) */}
-          <div className="w-full lg:w-3/4">
-            <Carousel className="w-full hero-slider">
+    <section className="relative bg-gradient-to-r from-alumni-navy to-alumni-blue">
+      <div className="container mx-auto px-4 py-16">
+        <div className="grid md:grid-cols-4 gap-8">
+        
+          {/* Slider Section - 3/4 width */}
+          <div className="md:col-span-3 order-2 md:order-1">
+            <Carousel setApi={setApi} className="w-full">
               <CarouselContent>
                 {sliderImages.map((image) => (
                   <CarouselItem key={image.id}>
@@ -104,10 +120,13 @@ const HeroSection = () => {
                 <CarouselNext className="carousel-next" />
               </div>
             </Carousel>
+            <div className="mt-4 flex justify-center">
+              <CarouselNavButtons onPrevious={scrollPrev} onNext={scrollNext} />
+            </div>
           </div>
-
-          {/* Announcements - 1/4th width (moved to right) */}
-          <div className="w-full lg:w-1/4">
+          
+          {/* Announcements Section - 1/4 width */}
+          <div className="md:col-span-1 order-1 md:order-2">
             <div className="bg-white rounded-lg shadow-md p-6 h-full">
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-2xl font-bold text-alumni-navy">Announcements</h2>
