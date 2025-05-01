@@ -1,6 +1,5 @@
-
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -8,11 +7,12 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Menu } from "lucide-react";
+import { Menu, LogIn } from "lucide-react";
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -85,6 +85,13 @@ const Navbar = () => {
             <Link to="/contact" className="px-3 py-2 text-alumni-blue hover:text-alumni-navy transition-colors">Contact</Link>
             
             <Button className="ml-2 bg-alumni-gold text-black hover:bg-alumni-gold/90">Join Us</Button>
+            <Button 
+              variant="outline" 
+              className="ml-2 border-alumni-blue text-alumni-blue hover:bg-alumni-blue/10"
+              onClick={() => navigate('/admin/login')}
+            >
+              <LogIn className="mr-2 h-4 w-4" /> Login
+            </Button>
           </nav>
 
           {/* Mobile menu button */}
@@ -110,6 +117,13 @@ const Navbar = () => {
               <Link to="/gallery" className="px-3 py-2 text-alumni-blue hover:bg-gray-100 rounded-md" onClick={toggleMobileMenu}>Gallery</Link>
               <Link to="/contact" className="px-3 py-2 text-alumni-blue hover:bg-gray-100 rounded-md" onClick={toggleMobileMenu}>Contact</Link>
               <Button className="mt-2 w-full bg-alumni-gold text-black hover:bg-alumni-gold/90">Join Us</Button>
+              <Button 
+                variant="outline" 
+                className="mt-2 w-full border-alumni-blue text-alumni-blue hover:bg-alumni-blue/10"
+                onClick={() => navigate('/admin/login')}
+              >
+                <LogIn className="mr-2 h-4 w-4" /> Login
+              </Button>
             </div>
           </div>
         )}
