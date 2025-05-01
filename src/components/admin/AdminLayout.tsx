@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import {
@@ -13,11 +13,15 @@ import {
   User,
   LayoutDashboard,
   Menu,
+  Save,
+  Send,
 } from 'lucide-react';
+import { toast } from '@/hooks/use-toast';
 
 const AdminLayout: React.FC = () => {
   const { user, logout } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const location = useLocation();
   
   const navItems = [
     {
@@ -46,6 +50,24 @@ const AdminLayout: React.FC = () => {
       icon: <Calendar className="h-5 w-5" />,
     },
   ];
+  
+  const handleSave = () => {
+    // For demo purposes, we'll just show a toast notification
+    toast({
+      title: "Data saved",
+      description: "Your changes have been saved successfully.",
+      duration: 3000,
+    });
+  };
+
+  const handlePublish = () => {
+    // For demo purposes, we'll just show a toast notification
+    toast({
+      title: "Changes published",
+      description: "Your changes are now live on the website.",
+      duration: 3000,
+    });
+  };
   
   return (
     <div className="flex h-screen bg-gray-100">
@@ -119,6 +141,24 @@ const AdminLayout: React.FC = () => {
           <div className="flex-1">
             <h1 className="text-xl font-bold text-alumni-navy">Admin Dashboard</h1>
           </div>
+          
+          {/* Save and Publish buttons */}
+          <div className="flex items-center gap-3 mr-4">
+            <Button 
+              onClick={handleSave} 
+              variant="outline" 
+              className="border-alumni-blue text-alumni-blue hover:bg-alumni-blue/10"
+            >
+              <Save className="mr-2 h-4 w-4" /> Save
+            </Button>
+            <Button 
+              onClick={handlePublish}
+              className="bg-alumni-gold text-black hover:bg-alumni-gold/90"
+            >
+              <Send className="mr-2 h-4 w-4" /> Publish
+            </Button>
+          </div>
+          
           <div className="flex items-center">
             {user && (
               <div className="text-right">
