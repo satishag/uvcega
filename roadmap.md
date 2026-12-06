@@ -9,3 +9,4 @@
 - [ ] Restyle initiatives as six image-led cards across two rows.
 - [ ] Add the four specified impact counters.
 - [ ] Verify desktop/mobile presentation, diagnostics, and lint; record structural conventions.
+- [ ] Use three generic member-benefit titles for now, per the user's clarification.
