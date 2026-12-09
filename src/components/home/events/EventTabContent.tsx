@@ -13,7 +13,7 @@ interface EventTabContentProps {
 }
 
 const EventTabContent: React.FC<EventTabContentProps> = ({ events, value, filter }) => {
-  const filteredEvents = filter 
+  const filteredEvents = filter
     ? events.filter(event => event.type === filter)
     : events;
 
@@ -26,7 +26,7 @@ const EventTabContent: React.FC<EventTabContentProps> = ({ events, value, filter
       ) : (
         <NoEvents />
       )}
-      
+
       <Button className="w-full bg-alumni-blue hover:bg-alumni-navy">
         View All Events
       </Button>

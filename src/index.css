@@ -105,6 +105,24 @@
   @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-lg;
 }
 
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 4px;
+}
+
 .card-gradient {
   @apply bg-gradient-to-br from-alumni-navy to-alumni-blue;
 }

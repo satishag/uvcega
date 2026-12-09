@@ -55,7 +55,7 @@ const sliderImages = [
 
 const HeroSection = () => {
   const [api, setApi] = React.useState<CarouselApi | null>(null);
-  
+
   // Navigation handlers
   const scrollPrev = React.useCallback(() => {
     if (api) {
@@ -77,16 +77,16 @@ const HeroSection = () => {
     <section className="relative bg-gradient-to-r from-alumni-navy to-alumni-blue">
       <div className="container mx-auto px-4 py-16">
         <div className="grid md:grid-cols-4 gap-8">
-        
+
           {/* Slider Section - 3/4 width */}
           <div className="md:col-span-3 order-2 md:order-1">
             <Carousel setApi={setApi} className="w-full">
               <CarouselContent>
                 {sliderImages.map((image) => (
                   <CarouselItem key={image.id}>
-                    <div className="relative h-[400px] md:h-[500px] w-full overflow-hidden rounded-lg">
-                      <img 
-                        src={image.url} 
+                    <div className="relative h-[400px] md:h-[450px] w-full overflow-hidden rounded-lg">
+                      <img
+                        src={image.url}
                         alt={image.title}
                         className="w-full h-full object-cover"
                       />
@@ -103,18 +103,18 @@ const HeroSection = () => {
                 ))}
               </CarouselContent>
               <div className="absolute z-10 flex justify-between w-full top-1/2 transform -translate-y-1/2 px-4">
-                <Button 
-                  variant="secondary" 
-                  size="icon" 
+                <Button
+                  variant="secondary"
+                  size="icon"
                   className="rounded-full bg-white/80 hover:bg-white shadow-md border border-gray-200"
                   onClick={scrollPrev}
                   ref={prevButtonRef}
                 >
                   <ChevronLeft className="h-5 w-5 text-alumni-navy" />
                 </Button>
-                <Button 
-                  variant="secondary" 
-                  size="icon" 
+                <Button
+                  variant="secondary"
+                  size="icon"
                   className="rounded-full bg-white/80 hover:bg-white shadow-md border border-gray-200"
                   onClick={scrollNext}
                   ref={nextButtonRef}
@@ -131,11 +131,11 @@ const HeroSection = () => {
               <CarouselNavButtons onPrevious={scrollPrev} onNext={scrollNext} />
             </div>
           </div>
-          
-          {/* Announcements Section - 1/4 width */}
+
+          {/* Announcements Section - 1/4 width, shows 3 at a time; scrolls vertically when more */}
           <div className="md:col-span-1 order-1 md:order-2">
-            <div className="bg-white rounded-lg shadow-md p-6 h-full">
-              <div className="flex items-center justify-between mb-6">
+            <div className="bg-white rounded-lg shadow-md p-6 flex flex-col overflow-hidden">
+              <div className="flex items-center justify-between mb-4 shrink-0">
                 <h2 className="text-2xl font-bold text-alumni-navy">Announcements</h2>
                 <Button variant="outline" size="sm" className="rounded-full h-8 px-3 text-xs bg-alumni-gold/10 border-alumni-gold/30 text-alumni-navy hover:bg-alumni-gold/20">
                   <Link to="/announcements" className="w-full flex items-center">
@@ -143,16 +143,17 @@ const HeroSection = () => {
                   </Link>
                 </Button>
               </div>
-              <div className="space-y-4">
+              {/* max-h fits exactly 3 items: 3 × 84px (title 24 + date 20 + clamped excerpt 40) + 2 × 25px separators */}
+              <div className="max-h-[302px] overflow-y-auto thin-scrollbar pr-1">
                 {announcements.map((announcement, index) => (
                   <React.Fragment key={announcement.id}>
                     <div className="group">
                       <Link to={announcement.link} className="block">
-                        <h3 className="font-medium text-alumni-navy group-hover:text-alumni-blue transition-colors">
+                        <h3 className="font-medium text-alumni-navy group-hover:text-alumni-blue transition-colors line-clamp-1">
                           {announcement.title}
                         </h3>
                         <p className="text-xs text-gray-500 mb-1 text-[10px]">{announcement.date}</p>
-                        <p className="text-sm text-gray-600">{announcement.excerpt}</p>
+                        <p className="text-sm text-gray-600 line-clamp-2">{announcement.excerpt}</p>
                       </Link>
                     </div>
                     {index < announcements.length - 1 && (
@@ -161,7 +162,7 @@ const HeroSection = () => {
                   </React.Fragment>
                 ))}
               </div>
-              <Button variant="outline" className="mt-6 w-full">
+              <Button variant="outline" className="mt-4 w-full shrink-0">
                 <Link to="/announcements" className="w-full flex items-center justify-center">
                   All Announcements <ArrowRight size={16} className="ml-2" />
                 </Link>

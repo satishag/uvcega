@@ -5,35 +5,35 @@ export const upcomingEvents: Event[] = [
   {
     id: 1,
     title: "Annual Golf Tournament",
-    date: new Date(2025, 4, 15),
+    date: new Date(2027, 0, 16),
     location: "University Golf Course",
     type: "networking"
   },
   {
     id: 2,
     title: "Class of 2015 Reunion",
-    date: new Date(2025, 4, 22),
+    date: new Date(2027, 0, 23),
     location: "Alumni Hall",
     type: "reunion"
   },
   {
     id: 3,
     title: "Career Development Workshop",
-    date: new Date(2025, 5, 5),
+    date: new Date(2027, 1, 6),
     location: "Virtual Meeting",
     type: "workshop"
   },
   {
     id: 4,
     title: "Tech Trends Webinar",
-    date: new Date(2025, 5, 12),
+    date: new Date(2027, 1, 13),
     location: "Virtual Meeting",
     type: "webinar"
   },
   {
     id: 5,
     title: "Alumni Networking Mixer",
-    date: new Date(2025, 5, 18),
+    date: new Date(2027, 1, 27),
     location: "Downtown Conference Center",
     type: "networking"
   },

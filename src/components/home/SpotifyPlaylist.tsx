@@ -12,22 +12,22 @@ const SpotifyPlaylist = () => {
           {/* Spotify Playlist - Left Half */}
           <div>
             <div className="text-left mb-6">
-              <h2 className="text-3xl font-bold">Alumni Playlist</h2>
+              <h2 className="text-3xl font-bold">UVCE Chronicles</h2>
               <p className="text-white/80 mt-2">
                 Enjoy our curated playlist featuring songs that bring back memories of your time on campus.
               </p>
             </div>
-            
+
             <div className="rounded-lg overflow-hidden shadow-xl">
-              <iframe 
-                src="https://open.spotify.com/embed/playlist/37i9dQZF1DX0XUsuxWHRQd?utm_source=generator&theme=0" 
-                width="100%" 
-                height="380" 
+              <iframe
+                src="https://open.spotify.com/embed/playlist/37i9dQZF1DX0XUsuxWHRQd?utm_source=generator&theme=0"
+                width="100%"
+                height="380"
                 allowFullScreen
                 allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
                 loading="lazy"
                 className="border-0"
-                title="Alumni Playlist"
+                title="UVCE Chronicles"
               ></iframe>
             </div>
           </div>
@@ -35,9 +35,9 @@ const SpotifyPlaylist = () => {
           {/* E-Magazine - Right Half */}
           <div className="flex flex-col h-full">
             <div className="text-left mb-6">
-              <h2 className="text-3xl font-bold">Monthly E-Magazine</h2>
+              <h2 className="text-3xl font-bold">Sampada</h2>
               <p className="text-white/80 mt-2">
-                Stay updated with the latest alumni news, achievements, and campus developments through our monthly publication.
+                Stay updated with the latest alumni news, achievements, and campus developments through Sampada, our monthly e-magazine.
               </p>
             </div>
             
