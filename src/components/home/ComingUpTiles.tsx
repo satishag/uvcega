@@ -19,8 +19,8 @@ const comingUpEvents: ComingUpEvent[] = [
     id: 1,
     tag: "Annual Meet",
     date: "January 18, 2027",
-    title: "UVCEGA Annual Alumni Meet 2027",
-    description: "Reconnect with your batchmates and professors at our flagship annual gathering on campus, complete with keynote talks, a cultural evening and dinner.",
+    title: "UVCEGA Scholarships 2027",
+    description: "In 15 years, alumni have gifted ₹1 Cr in scholarships and certifications to ~850 students. Join us in supporting the next generation of UVCE students.",
     image: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&h=500&q=80",
     link: "/events/annual-meet-2027",
   },
@@ -51,11 +51,10 @@ const ComingUpTiles = () => {
         <div className="flex flex-col md:flex-row justify-between items-center mb-12">
           <div>
             <h2 className="text-3xl md:text-4xl font-bold text-alumni-navy">
-              Coming Up
+              Highlights
             </h2>
             <p className="text-gray-600 mt-2 max-w-2xl">
-              Don't miss what's next on our calendar — flagship meets, workshops and webinars
-              hosted by and for the UVCEGA community.
+              Some of the flagship initiatives by the UVCEGA - know how you can join hands and help strengthen the alumni community.
             </p>
           </div>
         </div>
@@ -75,10 +74,7 @@ const ComingUpTiles = () => {
                   </span>
                 </div>
                 <CardContent className="p-6">
-                  <p className="flex items-center text-xs font-medium text-alumni-blue mb-2">
-                    <CalendarDays size={14} className="mr-1.5" />
-                    {event.date}
-                  </p>
+
                   <h3 className="font-semibold text-xl text-alumni-navy mb-2 group-hover:text-alumni-blue transition-colors">
                     {event.title}
                   </h3>

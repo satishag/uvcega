@@ -1,12 +1,10 @@
 
 import React from "react";
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel";
-import CarouselNavButtons from './hero/CarouselNavButtons';
 
 type Announcement = {
   id: number;
@@ -84,7 +82,7 @@ const HeroSection = () => {
               <CarouselContent>
                 {sliderImages.map((image) => (
                   <CarouselItem key={image.id}>
-                    <div className="relative h-[400px] md:h-[450px] w-full overflow-hidden rounded-lg">
+                    <div className="relative h-[456px] md:h-[506px] w-full overflow-hidden rounded-lg">
                       <img
                         src={image.url}
                         alt={image.title}
@@ -127,14 +125,11 @@ const HeroSection = () => {
                 <CarouselNext className="carousel-next" />
               </div>
             </Carousel>
-            <div className="mt-4 flex justify-center">
-              <CarouselNavButtons onPrevious={scrollPrev} onNext={scrollNext} />
-            </div>
           </div>
 
           {/* Announcements Section - 1/4 width, shows 3 at a time; scrolls vertically when more */}
           <div className="md:col-span-1 order-1 md:order-2">
-            <div className="bg-white rounded-lg shadow-md p-6 flex flex-col overflow-hidden">
+            <div className="bg-white rounded-lg shadow-md p-6 flex flex-col overflow-hidden md:h-full">
               <div className="flex items-center justify-between mb-4 shrink-0">
                 <h2 className="text-2xl font-bold text-alumni-navy">Announcements</h2>
                 <Button variant="outline" size="sm" className="rounded-full h-8 px-3 text-xs bg-alumni-gold/10 border-alumni-gold/30 text-alumni-navy hover:bg-alumni-gold/20">
@@ -143,8 +138,9 @@ const HeroSection = () => {
                   </Link>
                 </Button>
               </div>
-              {/* max-h fits exactly 3 items: 3 × 84px (title 24 + date 20 + clamped excerpt 40) + 2 × 25px separators */}
-              <div className="max-h-[302px] overflow-y-auto thin-scrollbar pr-1">
+              {/* Mobile: max-h fits exactly 3 items (3 × 84px + 2 × 25px separators), scrolls when more.
+                  Desktop: list flexes to fill the card so it matches the slider height. */}
+              <div className="max-h-[302px] md:max-h-none md:flex-1 md:min-h-0 overflow-y-auto thin-scrollbar pr-1">
                 {announcements.map((announcement, index) => (
                   <React.Fragment key={announcement.id}>
                     <div className="group">
@@ -162,11 +158,6 @@ const HeroSection = () => {
                   </React.Fragment>
                 ))}
               </div>
-              <Button variant="outline" className="mt-4 w-full shrink-0">
-                <Link to="/announcements" className="w-full flex items-center justify-center">
-                  All Announcements <ArrowRight size={16} className="ml-2" />
-                </Link>
-              </Button>
             </div>
           </div>
         </div>
