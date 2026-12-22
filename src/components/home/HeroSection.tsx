@@ -46,9 +46,9 @@ const announcements: Announcement[] = [
 ];
 
 const sliderImages = [
-  { id: 1, url: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&h=600&q=80", title: "Alumni Reunion 2024" },
-  { id: 2, url: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&h=600&q=80", title: "Campus Memories" },
-  { id: 3, url: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&h=600&q=80", title: "Award Ceremony 2024" },
+  { id: 1, url: "/home-assets/2016Reunion.jpeg", title: " 2016 Batch Alumni Reunion" },
+  { id: 2, url: "/home-assets/Sampada-203_Launch.png", title: "Sampada-203 is Out !!" },
+  { id: 3, url: "/home-assets/5KRun_2017_1.jpg", title: "UVCE Centenary Run in 2017" },
 ];
 
 const HeroSection = () => {
