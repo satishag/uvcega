@@ -53,10 +53,10 @@ const Footer = () => {
           <div>
             <h3 className="font-semibold text-lg mb-4">Resources</h3>
             <ul className="space-y-2">
-              <li><Link to="/about/bylaws" className="text-white/70 hover:text-white transition-colors">Bylaws</Link></li>
-              <li><Link to="/about/agm-reports" className="text-white/70 hover:text-white transition-colors">AGM Reports</Link></li>
-              <li><Link to="/initiatives/scholarships" className="text-white/70 hover:text-white transition-colors">Scholarships</Link></li>
-              <li><Link to="/initiatives/events" className="text-white/70 hover:text-white transition-colors">Events Calendar</Link></li>
+              <li><Link to="/about#bylaws" className="text-white/70 hover:text-white transition-colors">Bylaws</Link></li>
+              <li><Link to="/about#reports" className="text-white/70 hover:text-white transition-colors">AGM Reports</Link></li>
+              <li><Link to="/initiatives#scholarships" className="text-white/70 hover:text-white transition-colors">Scholarships</Link></li>
+              <li><Link to="/initiatives#events" className="text-white/70 hover:text-white transition-colors">Events Calendar</Link></li>
               <li><a href="#" className="text-white/70 hover:text-white transition-colors">Member Login</a></li>
               <li><Link to="/contact" className="text-white/70 hover:text-white transition-colors">Contact Us</Link></li>
             </ul>

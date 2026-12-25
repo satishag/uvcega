@@ -1,7 +1,5 @@
 
 import React from 'react';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -28,9 +26,7 @@ const labImages = [
 
 const RDLab = () => {
   return (
-    <>
-      <Navbar />
-      <main>
+    <main>
         {/* Hero Section */}
         <section className="bg-gradient-to-r from-alumni-navy to-alumni-blue py-20 relative">
           <div className="container mx-auto px-4 relative z-10">
@@ -326,9 +322,7 @@ const RDLab = () => {
             </div>
           </div>
         </section>
-      </main>
-      <Footer />
-    </>
+    </main>
   );
 };
 

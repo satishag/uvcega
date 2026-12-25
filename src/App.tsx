@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Index from './pages/Index';
@@ -23,11 +23,24 @@ import Events from './pages/admin/Events';
 import { AuthProvider } from './contexts/AuthContext';
 import Providers from './components/Providers';
 
+// Scrolls to the top of the page on navigation; hash links are handled by the
+// target page itself (scroll-to-section).
+const ScrollManager = () => {
+  const { pathname, hash } = useLocation();
+
+  React.useEffect(() => {
+    if (!hash) window.scrollTo(0, 0);
+  }, [pathname, hash]);
+
+  return null;
+};
+
 function App() {
   return (
     <Router>
       <AuthProvider>
         <Providers>
+          <ScrollManager />
           <Routes>
             {/* Public routes */}
             <Route path="/" element={<><Navbar /><Index /><Footer /></>} />

@@ -9,6 +9,7 @@ import SpotifyPlaylist from '@/components/home/SpotifyPlaylist';
 import InitiativesHighlights from '@/components/home/InitiativesHighlights';
 import StatsCounter from '@/components/home/StatsCounter';
 import MembershipCTA from '@/components/home/MembershipCTA';
+import LatestBlogPosts from '@/components/home/LatestBlogPosts';
 
 const Index = () => {
   return (
@@ -30,6 +31,8 @@ const Index = () => {
       {/* 8. Impact counters */}
       <StatsCounter />
       <MembershipCTA />
+      {/* 9. Latest blog posts from uvcega.news.blog */}
+      <LatestBlogPosts />
     </main>
   );
 };

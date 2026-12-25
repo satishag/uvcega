@@ -1,7 +1,5 @@
 
 import React from 'react';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
 import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Link } from 'react-router-dom';
@@ -104,9 +102,7 @@ const entrepreneurs: Entrepreneur[] = [
 
 const Entrepreneurs = () => {
   return (
-    <>
-      <Navbar />
-      <main>
+    <main>
         {/* Hero Section */}
         <section className="bg-alumni-navy text-white pt-32 pb-16">
           <div className="container mx-auto px-4">
@@ -277,9 +273,7 @@ const Entrepreneurs = () => {
             </div>
           </div>
         </section>
-      </main>
-      <Footer />
-    </>
+    </main>
   );
 };
 

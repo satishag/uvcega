@@ -1,7 +1,5 @@
 
 import React, { useState } from 'react';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { GalleryHorizontal } from 'lucide-react';
@@ -102,9 +100,7 @@ const Gallery = () => {
   };
 
   return (
-    <>
-      <Navbar />
-      <main>
+    <main>
         {/* Hero Section */}
         <section className="bg-alumni-navy text-white pt-32 pb-16">
           <div className="container mx-auto px-4">
@@ -194,9 +190,7 @@ const Gallery = () => {
             )}
           </DialogContent>
         </Dialog>
-      </main>
-      <Footer />
-    </>
+    </main>
   );
 };
 

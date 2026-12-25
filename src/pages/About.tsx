@@ -1,14 +1,29 @@
 
 import React from 'react';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
+import { useLocation } from 'react-router-dom';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { scrollToElement } from '@/lib/scroll';
+
+const TAB_VALUES = ['overview', 'objectives', 'office-bearers', 'history', 'bylaws', 'reports'];
 
 const About = () => {
+  const location = useLocation();
+  const [activeTab, setActiveTab] = React.useState('overview');
+  const tabsSectionRef = React.useRef<HTMLElement>(null);
+
+  // Open the tab named in the URL hash (e.g. /about#history) and scroll to it.
+  React.useEffect(() => {
+    const hash = decodeURIComponent(location.hash.replace('#', ''));
+    if (!TAB_VALUES.includes(hash)) return;
+
+    setActiveTab(hash);
+    requestAnimationFrame(() => {
+      if (tabsSectionRef.current) scrollToElement(tabsSectionRef.current);
+    });
+  }, [location.hash]);
+
   return (
-    <>
-      <Navbar />
-      <main>
+    <main>
         {/* Hero Section */}
         <section className="bg-alumni-navy text-white pt-32 pb-16">
           <div className="container mx-auto px-4">
@@ -20,9 +35,9 @@ const About = () => {
         </section>
 
         {/* Tabs Section */}
-        <section className="py-16">
+        <section className="py-16" ref={tabsSectionRef}>
           <div className="container mx-auto px-4">
-            <Tabs defaultValue="overview" className="space-y-8">
+            <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-8">
               <div className="flex justify-center">
                 <TabsList className="grid w-full max-w-4xl grid-cols-3 md:grid-cols-6">
                   <TabsTrigger value="overview">Overview</TabsTrigger>
@@ -401,9 +416,7 @@ const About = () => {
             </Tabs>
           </div>
         </section>
-      </main>
-      <Footer />
-    </>
+    </main>
   );
 };
 

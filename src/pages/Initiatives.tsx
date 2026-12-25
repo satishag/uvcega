@@ -1,10 +1,9 @@
 
 import React from 'react';
-import { Link } from 'react-router-dom';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
+import { Link, useLocation } from 'react-router-dom';
 import { Card, CardContent } from '@/components/ui/card';
 import { ArrowRight } from 'lucide-react';
+import { scrollToElement } from '@/lib/scroll';
 
 // Define initiative types
 type Initiative = {
@@ -23,7 +22,7 @@ const initiatives: Initiative[] = [
     description: 'Financial support for deserving students to pursue their academic dreams and achieve their full potential.',
     icon: '🎓',
     image: 'https://images.unsplash.com/photo-1532649538693-f3a2ec1bf8bd?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
-    link: '/initiatives/scholarships'
+    link: '/initiatives#scholarships'
   },
   {
     id: 'rd-labs',
@@ -39,7 +38,7 @@ const initiatives: Initiative[] = [
     description: 'Workshops, training sessions, and courses designed to enhance practical skills and career readiness.',
     icon: '💡',
     image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
-    link: '/initiatives/skill-development'
+    link: '/initiatives#skill-development'
   },
   {
     id: 'events',
@@ -47,7 +46,7 @@ const initiatives: Initiative[] = [
     description: 'Gatherings and programs that bring together alumni for networking, learning, and celebration.',
     icon: '🎉',
     image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
-    link: '/initiatives/events'
+    link: '/initiatives#events'
   },
   {
     id: 'achievers',
@@ -55,7 +54,7 @@ const initiatives: Initiative[] = [
     description: 'Recognizing and promoting exceptional talent among recent graduates and young alumni.',
     icon: '🏆',
     image: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
-    link: '/initiatives/achievers'
+    link: '/initiatives#achievers'
   },
   {
     id: 'reunions',
@@ -63,15 +62,26 @@ const initiatives: Initiative[] = [
     description: 'Special gatherings for alumni classes to reconnect, reminisce, and renew friendships.',
     icon: '👥',
     image: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
-    link: '/initiatives/reunions'
+    link: '/initiatives#reunions'
   },
 ];
 
 const Initiatives = () => {
+  const location = useLocation();
+
+  // Scroll to the initiative card named in the URL hash (e.g. /initiatives#scholarships).
+  React.useEffect(() => {
+    const hash = decodeURIComponent(location.hash.replace('#', ''));
+    if (!hash) return;
+
+    requestAnimationFrame(() => {
+      const el = document.getElementById(hash);
+      if (el) scrollToElement(el);
+    });
+  }, [location.hash]);
+
   return (
-    <>
-      <Navbar />
-      <main>
+    <main>
         {/* Hero Section */}
         <section className="bg-alumni-navy text-white pt-32 pb-16">
           <div className="container mx-auto px-4">
@@ -96,7 +106,7 @@ const Initiatives = () => {
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {initiatives.map(initiative => (
-                <Card key={initiative.id} className="overflow-hidden hover-lift">
+                <Card key={initiative.id} id={initiative.id} className="overflow-hidden hover-lift">
                   <CardContent className="p-0">
                     <div style={{ height: '200px', overflow: 'hidden' }}>
                       <img 
@@ -182,9 +192,7 @@ const Initiatives = () => {
             </div>
           </div>
         </section>
-      </main>
-      <Footer />
-    </>
+    </main>
   );
 };
 

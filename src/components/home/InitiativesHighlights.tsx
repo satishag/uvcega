@@ -16,15 +16,15 @@ type Initiative = {
 const initiatives: Initiative[] = [
   {
     id: 1,
-    title: "Scholarship Fund",
+    title: "UVCEGA Scholarship",
     description:
       "Supporting meritorious and economically disadvantaged students with tuition assistance, book grants and living-expense support, so that no deserving student has to compromise their education because of financial constraints.",
-    image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&h=500&q=80",
-    link: "/initiatives/scholarships"
+    image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&h=500&q=80",
+    link: "/initiatives#scholarships"
   },
   {
     id: 2,
-    title: "R&D Lab Setup",
+    title: "MARVEL & BRIDGE",
     description:
       "Establishing state-of-the-art research laboratories and innovation facilities on campus, giving students access to modern equipment, faculty mentors and funding to convert their ideas into working prototypes and patents.",
     image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&h=500&q=80",
@@ -32,19 +32,19 @@ const initiatives: Initiative[] = [
   },
   {
     id: 3,
-    title: "Skill Development",
+    title: "Infrastructure Support",
     description:
       "Running hands-on workshops, certification bootcamps and industry-training sessions that complement the curriculum and equip students with practical, in-demand skills — from coding and design to communication and leadership.",
     image: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&h=500&q=80",
-    link: "/initiatives/skill-development"
+    link: "/initiatives#skill-development"
   },
   {
     id: 4,
-    title: "Young Achievers Program",
+    title: "Young Achievers Award",
     description:
       "Recognizing and promoting exceptional talent among students and recent graduates through annual awards, speaking opportunities and seed support that helps young alumni pursue research, entrepreneurship and public service.",
     image: "https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&h=500&q=80",
-    link: "/initiatives/achievers"
+    link: "/initiatives#achievers"
   },
   {
     id: 5,
@@ -52,15 +52,15 @@ const initiatives: Initiative[] = [
     description:
       "Bringing alumni together across batches and decades for annual meets, golden-jubilee celebrations and city-chapter gatherings that rekindle old friendships, honor shared memories and strengthen the community bond.",
     image: "https://images.unsplash.com/photo-1511578314322-379afb476865?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&h=500&q=80",
-    link: "/initiatives/reunions"
+    link: "/initiatives#reunions"
   },
   {
     id: 6,
-    title: "Mentorship Program",
+    title: "Akshayadhara Scheme",
     description:
       "Connecting experienced alumni with current students and recent graduates for one-on-one career guidance, resume reviews, mock interviews and long-term professional support through every step of their journey.",
     image: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&h=500&q=80",
-    link: "/initiatives/mentorship"
+    link: "/initiatives"
   },
 ];
 

@@ -19,67 +19,67 @@ type FeaturedAlumni = {
 const featuredAlumni: FeaturedAlumni[] = [
   {
     id: 1,
-    name: "Dr. Sarah Johnson",
-    graduationYear: "1998",
-    profession: "Neuroscientist",
-    achievement: "Nobel Prize Winner in Medicine",
-    imageUrl: "https://randomuser.me/api/portraits/women/44.jpg"
+    name: "Dr M R Srinivasan",
+    graduationYear: "1950",
+    profession: "Nuclear Scientist",
+    achievement: "PadmaVibhushan Awardee",
+    imageUrl: "/home-assets/images/4_Dr M R Srinivasan.jpg"
   },
   {
     id: 2,
-    name: "Raj Patel",
-    graduationYear: "2005",
-    profession: "Tech Entrepreneur",
-    achievement: "Founder of RapidTech Solutions",
-    imageUrl: "https://randomuser.me/api/portraits/men/32.jpg"
+    name: "Prof Roddam Narasimha",
+    graduationYear: "1953",
+    profession: "Aerospace Scientist",
+    achievement: "PadmaVibhushan Awardee",
+    imageUrl: "/home-assets/images/5_Prof_Roddam.jpg"
   },
   {
     id: 3,
-    name: "Emily Wong",
-    graduationYear: "2010",
-    profession: "Environmental Scientist",
-    achievement: "UN Climate Action Award Recipient",
-    imageUrl: "https://randomuser.me/api/portraits/women/68.jpg"
+    name: "Dr V K Aatre",
+    graduationYear: "1961",
+    profession: "Former Head of DRDO",
+    achievement: "PadmaVibhushan Awardee",
+    imageUrl: "/home-assets/images/14_DrVKAatre.jpg"
   },
   {
     id: 4,
-    name: "Michael Rodriguez",
-    graduationYear: "1987",
-    profession: "Film Director",
-    achievement: "Academy Award Winner",
-    imageUrl: "https://randomuser.me/api/portraits/men/67.jpg"
+    name: "Wg Cmdr H G Dattatreya",
+    graduationYear: "1964",
+    profession: "Film Actor",
+    achievement: "National Award Winner",
+    imageUrl: "/home-assets/images/23_Dattatreya.jpg"
   },
   {
     id: 5,
-    name: "Arjun Rao",
-    graduationYear: "2001",
-    profession: "Aerospace Engineer",
-    achievement: "Lead Propulsion Engineer at ISRO",
-    imageUrl: "https://randomuser.me/api/portraits/men/45.jpg"
+    name: "Mano Murthy",
+    graduationYear: "1974",
+    profession: "Music Director, Entreprenuer",
+    achievement: "National Award Winner",
+    imageUrl: "/home-assets/images/32_ManoMurthy.jpg"
   },
   {
     id: 6,
-    name: "Priya Deshpande",
-    graduationYear: "2008",
-    profession: "Venture Capitalist",
-    achievement: "Managing Partner at Beacon Ventures",
-    imageUrl: "https://randomuser.me/api/portraits/women/65.jpg"
+    name: "AppaRao",
+    graduationYear: "1978",
+    profession: "Entreprenuer",
+    achievement: "Founder of Centum Electronics",
+    imageUrl: "/home-assets/images/40_Apparao.png"
   },
   {
     id: 7,
-    name: "Vikram Shetty",
-    graduationYear: "1995",
-    profession: "Civil Engineer",
-    achievement: "Built metro networks across 3 cities",
-    imageUrl: "https://randomuser.me/api/portraits/men/22.jpg"
+    name: "Uma Reddy",
+    graduationYear: "1984",
+    profession: "Entrepreneur",
+    achievement: "ex-President, FKCCI",
+    imageUrl: "/home-assets/images/49_UmaReddy.png"
   },
   {
     id: 8,
-    name: "Meera Iyer",
-    graduationYear: "2012",
-    profession: "Robotics Researcher",
-    achievement: "Holder of 12 autonomous systems patents",
-    imageUrl: "https://randomuser.me/api/portraits/women/31.jpg"
+    name: "Dr Shathavadhani Ganesh",
+    graduationYear: "1984",
+    profession: "Polyglot, Author, Avadhana Expert",
+    achievement: "PadmaBhushana A",
+    imageUrl: "/home-assets/images/51_ShathavadhaniGanesh.jpg"
   },
   {
     id: 9,
@@ -152,7 +152,7 @@ const FeaturedAlumni = () => {
                           {alumni.name}
                         </h3>
                         <p className="text-sm text-alumni-gold font-medium">
-                          Class of {alumni.graduationYear}
+                          Batch of {alumni.graduationYear}
                         </p>
                         <p className="text-gray-600 mt-1">
                           {alumni.profession}

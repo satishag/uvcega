@@ -21,7 +21,7 @@ const comingUpEvents: ComingUpEvent[] = [
     date: "January 18, 2027",
     title: "UVCEGA Scholarships 2027",
     description: "In 15 years, alumni have gifted ₹1 Cr in scholarships and certifications to ~850 students. Join us in supporting the next generation of UVCE students.",
-    image: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&h=500&q=80",
+    image: "/home-assets/UVCEGA_Scholarships_26.jpeg",
     link: "/events/annual-meet-2027",
   },
   {

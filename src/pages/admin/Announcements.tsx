@@ -40,7 +40,7 @@ const mockAnnouncements: Announcement[] = [
     title: "New Scholarship Program",
     date: "May 8, 2025",
     excerpt: "Alumni Association announces new merit scholarships for underprivileged students.",
-    link: "/initiatives/scholarships",
+    link: "/initiatives#scholarships",
     isActive: true
   },
   {

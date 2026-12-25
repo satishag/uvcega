@@ -2,7 +2,6 @@
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
 
 const SpotifyPlaylist = () => {
   return (
@@ -14,24 +13,17 @@ const SpotifyPlaylist = () => {
             <div className="text-left mb-6">
               <h2 className="text-3xl font-bold">UVCE Chronicles</h2>
               <p className="text-white/80 mt-2">
-                Enjoy our curated playlist featuring songs that bring back memories of your time on campus.
+                Ever wondered what the alumni are up to, years after their graduation from UVCE?
+                Connect and grow with the alumni network.
+                Listen to their experiences in UVCE as well as their fields of expertise!
               </p>
             </div>
 
             <div className="rounded-lg overflow-hidden shadow-xl">
-              <iframe
-                src="https://open.spotify.com/embed/playlist/37i9dQZF1DX0XUsuxWHRQd?utm_source=generator&theme=0"
-                width="100%"
-                height="380"
-                allowFullScreen
-                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                loading="lazy"
-                className="border-0"
-                title="UVCE Chronicles"
-              ></iframe>
+              <iframe data-testid="embed-iframe" src="https://open.spotify.com/embed/show/67bwm22QYMnHbQfVeteyIr/video?utm_source=generator&si=002fe77534df4eec" width="624" height="351" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
             </div>
           </div>
-          
+
           {/* E-Magazine - Right Half */}
           <div className="flex flex-col h-full">
             <div className="text-left mb-6">
@@ -40,41 +32,55 @@ const SpotifyPlaylist = () => {
                 Stay updated with the latest alumni news, achievements, and campus developments through Sampada, our monthly e-magazine.
               </p>
             </div>
-            
+
             <div className="bg-white/10 backdrop-blur-sm p-6 rounded-lg flex-grow">
               <div className="flex items-center justify-between mb-6">
-                <h3 className="text-xl font-bold">April 2025 Edition</h3>
+                <h3 className="text-xl font-bold">November 2026 Edition</h3>
                 <span className="bg-alumni-gold text-alumni-navy text-xs font-medium px-2.5 py-1 rounded">NEW</span>
               </div>
-              
+
               <div className="flex mb-6">
                 <div className="w-1/3 pr-4">
-                  <img 
-                    src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&h=400&q=80" 
-                    alt="Magazine Cover" 
+                  <img
+                    src="/home-assets/Sampada-203_Front.JPG"
+                    alt="Magazine Cover"
                     className="rounded-lg shadow-lg w-full h-auto"
                   />
                 </div>
                 <div className="w-2/3">
                   <h4 className="text-lg font-semibold mb-2">In This Issue:</h4>
                   <ul className="space-y-2 text-white/90 list-disc pl-5">
-                    <li>Distinguished Alumni Award Winners 2025</li>
-                    <li>Campus Expansion Project Update</li>
-                    <li>Alumni Entrepreneurship Showcase</li>
-                    <li>Research Breakthrough by Class of '05 Graduate</li>
-                    <li>Upcoming Summer Events Calendar</li>
+                    <li>Special Editorial about "VOICE" initiative</li>
+                    <li>Campus Says about BTS 2026</li>
+                    <li>Alumni Interviews from 2008-09</li>
+                    <li>UVCE Campus News</li>
+                    <li>IEEE & MARVEL Updates</li>
                   </ul>
                 </div>
               </div>
-              
+
               <div className="flex flex-col md:flex-row gap-4 mt-auto">
-                <Button className="flex-1 bg-alumni-gold text-alumni-navy hover:bg-alumni-gold/90">
-                  Read Online
+                <Button asChild className="flex-1 bg-alumni-gold text-alumni-navy hover:bg-alumni-gold/90">
+                  <a
+                    href="https://uvcega.news.blog/2026/12/18/sampada-203/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Read Online
+                  </a>
                 </Button>
-                <Button variant="outline" className="flex-1 border-white/30 hover:bg-white/10">
-                  <Link to="/e-magazine" className="flex items-center justify-center w-full">
+                <Button
+                  variant="outline"
+                  asChild
+                  className="flex-1 bg-white text-black border-white hover:bg-transparent hover:text-white hover:border-white"
+                >
+                  <a
+                    href="https://fliphtml5.com/bookcase/qwagg/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     Previous Issues <ArrowRight size={16} className="ml-2" />
-                  </Link>
+                  </a>
                 </Button>
               </div>
             </div>

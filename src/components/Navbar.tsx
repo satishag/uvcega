@@ -56,11 +56,11 @@ const Navbar = () => {
               </DropdownMenuTrigger>
               <DropdownMenuContent>
                 <DropdownMenuItem asChild><Link to="/about">Overview</Link></DropdownMenuItem>
-                <DropdownMenuItem asChild><Link to="/about/objectives">Objectives</Link></DropdownMenuItem>
-                <DropdownMenuItem asChild><Link to="/about/office-bearers">Office Bearers</Link></DropdownMenuItem>
-                <DropdownMenuItem asChild><Link to="/about/history">History</Link></DropdownMenuItem>
-                <DropdownMenuItem asChild><Link to="/about/bylaws">Bylaws</Link></DropdownMenuItem>
-                <DropdownMenuItem asChild><Link to="/about/agm-reports">AGM Reports</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link to="/about#objectives">Objectives</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link to="/about#office-bearers">Office Bearers</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link to="/about#history">History</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link to="/about#bylaws">Bylaws</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link to="/about#reports">AGM Reports</Link></DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
             
@@ -70,12 +70,12 @@ const Navbar = () => {
               </DropdownMenuTrigger>
               <DropdownMenuContent>
                 <DropdownMenuItem asChild><Link to="/initiatives">All Initiatives</Link></DropdownMenuItem>
-                <DropdownMenuItem asChild><Link to="/initiatives/scholarships">Scholarships</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link to="/initiatives#scholarships">Scholarships</Link></DropdownMenuItem>
                 <DropdownMenuItem asChild><Link to="/initiatives/rd-labs">R&D Labs</Link></DropdownMenuItem>
-                <DropdownMenuItem asChild><Link to="/initiatives/skill-development">Skill Development</Link></DropdownMenuItem>
-                <DropdownMenuItem asChild><Link to="/initiatives/events">Alumni Events</Link></DropdownMenuItem>
-                <DropdownMenuItem asChild><Link to="/initiatives/achievers">Young Achievers</Link></DropdownMenuItem>
-                <DropdownMenuItem asChild><Link to="/initiatives/reunions">Reunions</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link to="/initiatives#skill-development">Skill Development</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link to="/initiatives#events">Alumni Events</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link to="/initiatives#achievers">Young Achievers</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link to="/initiatives#reunions">Reunions</Link></DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
             
